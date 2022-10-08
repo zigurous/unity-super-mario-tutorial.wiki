@@ -69,4 +69,4 @@ with this instead:
 var sideSrolling = Camera.main.GetComponent<SideScrolling>();
 sideSrolling.SetUnderground(connection.position.y < sideSrolling.undergroundThreshold);
 ```
-This code uses that new variable to determine if the camera should transition underground. You can customize the value of this variable on your camera game object as needed.
+This code uses that new variable to determine if the camera should transition underground. You can customize the value of the variable on your camera game object as needed.
