@@ -47,5 +47,26 @@ private void FixedUpdate()
         transform.localEulerAngles = Vector3.zero;
     }
 }
-
 ```
+
+---
+
+### The camera is not transitioning underground after entering a pipe
+
+The camera transitions underground when entering a pipe only if the y-position of the connection is below zero. If you believe this to be the case, but the camera is still not transitioning underground, it's likely because your entire stage is offset - the local position might still be zero or less but the world position is not. Check that the parent "Stage" game object has its position reset to 0,0,0.
+
+Instead of assuming the underground starts at a y-position of zero or below, we can add a variable to customize this per each level. Add the following variable to your `SideScrolling.cs` script:
+```csharp
+public float undergroundThreshold = 0f;
+```
+
+Then, in the `Pipe.cs` script replace this line of code:
+```csharp
+Camera.main.GetComponent<SideScrolling>().SetUnderground(connection.position.y < 0f);
+```
+with this instead:
+```csharp
+var sideSrolling = Camera.main.GetComponent<SideScrolling>();
+sideSrolling.SetUnderground(connection.position.y < sideSrolling.undergroundThreshold);
+```
+This code uses that new variable to determine if the camera should transition underground. You can customize the value of this variable on your camera game object as needed.
