@@ -8,6 +8,8 @@
 
 - [Why not use a tilemap?](#why-not-use-a-tilemap)
 - [Where can I find the grid reference for stage 1-1?](#where-can-i-find-the-grid-reference-for-stage-1-1)
+- [Enemies do not face the direction they are moving](#enemies-do-not-face-the-direction-they-are-moving)
+- [The camera is not transitioning underground after entering a pipe](#the-camera-is-not-transitioning-underground-after-entering-a-pipe)
 
 ---
 
@@ -26,3 +28,24 @@ You cannot even attach a script to an object placed on the tilemap unless you in
 The reference image can be found here: https://github.com/zigurous/unity-super-mario-tutorial/blob/main/References/1-1%20Grid.png
 
 ![](https://github.com/zigurous/unity-super-mario-tutorial/blob/main/References/1-1%20Grid.png)
+
+---
+
+### Enemies do not face the direction they are moving
+
+This was an oversight on my part since most of the enemies are symmetrical so you don't notice it, but this is not the case for Koopa. Only a couple lines of code are needed in the `EntityMovement.cs` script to fix the problem for all entities.
+
+Add the following lines of code to the bottom of the `FixedUpdate` function:
+```csharp
+private void FixedUpdate()
+{
+    //...
+
+    if (direction.x > 0f) {
+        transform.localEulerAngles = new Vector3(0f, 180f, 0f);
+    } else if (direction.x < 0f) {
+        transform.localEulerAngles = Vector3.zero;
+    }
+}
+
+```
