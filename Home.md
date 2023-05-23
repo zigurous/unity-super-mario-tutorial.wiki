@@ -6,10 +6,17 @@
 
 ## FAQs
 
+- [Is the source project free to use anywhere?](#is-the-source-project-free-to-use-anywhere)
 - [Why not use a tilemap?](#why-not-use-a-tilemap)
 - [Where can I find the grid reference for stage 1-1?](#where-can-i-find-the-grid-reference-for-stage-1-1)
 - [Enemies do not face the direction they are moving](#enemies-do-not-face-the-direction-they-are-moving)
 - [The camera is not transitioning underground after entering a pipe](#the-camera-is-not-transitioning-underground-after-entering-a-pipe)
+
+---
+
+### Is the source project free to use anywhere?
+
+Yes, you are free to use the source project of any of my tutorials for any purpose. However, keep in mind there still may be copyright and/or trademark laws that apply to the original material since most of the games I create for my tutorials are not original works by me. I make my tutorials for educational purposes only, but you are responsible for how you use the materials.
 
 ---
 
