@@ -33,7 +33,7 @@ The reference image can be found here: https://github.com/zigurous/unity-super-m
 
 ### Enemies do not face the direction they are moving
 
-This was an oversight on my part since most of the enemies are symmetrical so you don't notice it, but this is not the case for Koopa. Only a couple lines of code are needed in the `EntityMovement.cs` script to fix the problem for all entities.
+This was an oversight on my part. Since most of the enemies are symmetrical you don't notice it, but this is not the case for Koopa. Only a couple lines of code are needed in the `EntityMovement.cs` script to fix the problem for all entities.
 
 Add the following lines of code to the bottom of the `FixedUpdate` function:
 ```csharp
